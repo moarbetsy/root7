@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Root to Rise Coaching</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #6BBF78;
+    --green-light: #D4EED8;
+    --green-pale: #F0F8F1;
+    --brown: #4A3728;
+    --brown-light: #7A5C45;
+    --cream: #FBF7F2;
+    --cream-deep: #F3EDE4;
+    --sand: #E8DDD0;
+    --text: #2D2218;
+    --text-soft: #6B5B4E;
+    --white: #FFFFFF;
+    --radius: 20px;
+    --radius-lg: 32px;
+    --radius-pill: 100px;
+    --shadow: 0 4px 24px rgba(74,55,40,0.10);
+    --shadow-lg: 0 12px 48px rgba(74,55,40,0.14);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'DM Serif Display', serif;
+    line-height: 1.2;
+    color: var(--brown);
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(251,247,242,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--sand);
+    padding: 0 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--brown);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .nav-logo .leaf { font-size: 1.5rem; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-soft);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--brown); }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 28px;
+    border-radius: var(--radius-pill);
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.95rem;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.25s;
+  }
+
+  .btn-primary {
+    background: var(--green);
+    color: var(--white);
+    box-shadow: 0 4px 16px rgba(107,191,120,0.35);
+  }
+
+  .btn-primary:hover {
+    background: #55a963;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(107,191,120,0.45);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--brown);
+    border: 2px solid var(--brown);
+  }
+
+  .btn-outline:hover {
+    background: var(--brown);
+    color: var(--white);
+    transform: translateY(-2px);
+  }
+
+  /* ── SECTIONS ── */
+  section { position: relative; }
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 32px;
+  }
+
+  /* ── HERO ── */
+  #home {
+    padding-top: 68px;
+    background: linear-gradient(160deg, var(--green-pale) 0%, var(--cream) 60%);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    padding: 100px 0 80px;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-light);
+    color: #2e6e3a;
+    padding: 8px 18px;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 24px;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-title {
+    font-size: clamp(2.6rem, 5vw, 4rem);
+    margin-bottom: 20px;
+    color: var(--brown);
+  }
+
+  .hero-sub {
+    font-size: 1.2rem;
+    color: var(--text-soft);
+    margin-bottom: 16px;
+    font-style: italic;
+    font-family: 'DM Serif Display', serif;
+  }
+
+  .hero-body {
+    font-size: 1.05rem;
+    color: var(--text-soft);
+    margin-bottom: 36px;
+    max-width: 480px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .hero-visual {
+    position: relative;
+    display: flex;
+    justify-content: center;
+  }
+
+  .hero-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 40px;
+    box-shadow: var(--shadow-lg);
+    width: 100%;
+    max-width: 400px;
+    border: 1px solid var(--sand);
+  }
+
+  .hero-card-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.3rem;
+    color: var(--brown);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+
+  .pillar-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .pillar-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 18px;
+    background: var(--cream);
+    border-radius: var(--radius);
+    border: 1px solid var(--sand);
+    transition: all 0.25s;
+  }
+
+  .pillar-item:hover {
+    background: var(--green-pale);
+    border-color: var(--green);
+    transform: translateX(4px);
+  }
+
+  .pillar-emoji { font-size: 1.5rem; }
+  .pillar-name { font-weight: 700; font-size: 0.95rem; color: var(--brown); }
+  .pillar-desc { font-size: 0.82rem; color: var(--text-soft); }
+
+  .floating-badge {
+    position: absolute;
+    background: var(--green);
+    color: white;
+    padding: 10px 18px;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 700;
+    box-shadow: var(--shadow);
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .floating-badge-1 { top: -20px; right: -20px; }
+  .floating-badge-2 { bottom: 20px; left: -30px; animation-delay: 1.5s; background: var(--brown); }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  /* ── VALUE PROP ── */
+  #intro {
+    padding: 100px 0;
+    background: var(--cream-deep);
+  }
+
+  .intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .intro-text h2 { font-size: 2.4rem; margin-bottom: 20px; }
+  .intro-text p { color: var(--text-soft); font-size: 1.05rem; line-height: 1.8; }
+
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .check-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .check-text { color: var(--text-soft); font-size: 1rem; }
+
+  .intro-stat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .stat-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 28px 24px;
+    border: 1px solid var(--sand);
+    box-shadow: var(--shadow);
+    text-align: center;
+    transition: all 0.25s;
+  }
+
+  .stat-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-lg); }
+  .stat-card .stat-icon { font-size: 2rem; margin-bottom: 10px; }
+  .stat-card .stat-label { font-weight: 700; color: var(--brown); font-size: 1rem; }
+  .stat-card .stat-desc { font-size: 0.85rem; color: var(--text-soft); margin-top: 6px; }
+
+  /* ── WHO THIS IS FOR ── */
+  #who {
+    padding: 100px 0;
+    background: var(--cream);
+  }
+
+  .section-header {
+    text-align: center;
+    max-width: 680px;
+    margin: 0 auto 60px;
+  }
+
+  .section-tag {
+    display: inline-block;
+    background: var(--green-light);
+    color: #2e6e3a;
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  .section-header h2 { font-size: 2.6rem; margin-bottom: 16px; }
+  .section-header p { color: var(--text-soft); font-size: 1.05rem; }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+
+  .audience-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    border: 1px solid var(--sand);
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .audience-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 4px;
+    background: var(--green);
+    transform: scaleX(0);
+    transition: transform 0.3s;
+    transform-origin: left;
+  }
+
+  .audience-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+  .audience-card:hover::after { transform: scaleX(1); }
+
+  .aud-emoji { font-size: 2.5rem; margin-bottom: 16px; }
+  .aud-title { font-family: 'DM Serif Display', serif; font-size: 1.2rem; color: var(--brown); margin-bottom: 10px; }
+  .aud-desc { font-size: 0.9rem; color: var(--text-soft); line-height: 1.6; }
+
+  /* ── HOW IT WORKS ── */
+  #how {
+    padding: 100px 0;
+    background: var(--brown);
+  }
+
+  #how .section-header { max-width: 700px; }
+  #how .section-tag { background: rgba(107,191,120,0.25); color: var(--green); }
+  #how .section-header h2 { color: var(--white); }
+  #how .section-header p { color: rgba(255,255,255,0.7); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    position: relative;
+  }
+
+  .steps-grid::before {
+    content: '';
+    position: absolute;
+    top: 44px;
+    left: calc(12.5% + 24px);
+    right: calc(12.5% + 24px);
+    height: 2px;
+    background: rgba(107,191,120,0.4);
+  }
+
+  .step-card {
+    padding: 0 20px;
+    text-align: center;
+    position: relative;
+  }
+
+  .step-num {
+    width: 88px;
+    height: 88px;
+    background: var(--green);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 2rem;
+    color: white;
+    margin: 0 auto 28px;
+    box-shadow: 0 8px 24px rgba(107,191,120,0.4);
+    position: relative;
+    z-index: 1;
+  }
+
+  .step-title { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: white; margin-bottom: 12px; }
+  .step-desc { font-size: 0.92rem; color: rgba(255,255,255,0.7); line-height: 1.7; }
+
+  /* ── PROGRAMS ── */
+  #programs {
+    padding: 100px 0;
+    background: var(--cream-deep);
+  }
+
+  .programs-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+    margin-bottom: 80px;
+  }
+
+  .program-card {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 48px 40px;
+    border: 1px solid var(--sand);
+    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .program-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+
+  .program-card.featured {
+    border-color: var(--green);
+    background: linear-gradient(135deg, var(--green-pale) 0%, var(--white) 100%);
+  }
+
+  .program-label {
+    display: inline-block;
+    background: var(--green-light);
+    color: #2e6e3a;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  .program-card h3 { font-size: 1.8rem; margin-bottom: 8px; }
+  .program-card .program-sub { color: var(--green); font-weight: 700; font-size: 0.95rem; margin-bottom: 20px; }
+  .program-card p { color: var(--text-soft); font-size: 0.97rem; margin-bottom: 24px; line-height: 1.7; }
+
+  .include-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 28px;
+  }
+
+  .include-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: var(--text-soft);
+  }
+
+  .include-list li::before {
+    content: '✓';
+    color: var(--green);
+    font-weight: 800;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── PILLARS ── */
+  #pillars {
+    padding: 100px 0;
+    background: var(--cream);
+  }
+
+  .pillars-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+  }
+
+  .pillar-big {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 36px 24px;
+    text-align: center;
+    border: 1px solid var(--sand);
+    box-shadow: var(--shadow);
+    transition: all 0.3s;
+    cursor: default;
+  }
+
+  .pillar-big:hover {
+    background: var(--green);
+    border-color: var(--green);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 16px 48px rgba(107,191,120,0.4);
+  }
+
+  .pillar-big:hover .pb-icon,
+  .pillar-big:hover .pb-name,
+  .pillar-big:hover .pb-desc { color: white; }
+
+  .pb-icon { font-size: 2.8rem; margin-bottom: 16px; }
+  .pb-name { font-family: 'DM Serif Display', serif; font-size: 1.3rem; color: var(--brown); margin-bottom: 10px; }
+  .pb-desc { font-size: 0.88rem; color: var(--text-soft); line-height: 1.6; transition: color 0.3s; }
+
+  /* ── FOR PARENTS ── */
+  #parents {
+    padding: 100px 0;
+    background: linear-gradient(135deg, var(--green-pale) 0%, var(--cream-deep) 100%);
+  }
+
+  .parents-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .parents-text h2 { font-size: 2.4rem; margin-bottom: 20px; }
+  .parents-text > p { color: var(--text-soft); font-size: 1.05rem; margin-bottom: 32px; line-height: 1.8; }
+
+  .trust-items {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .trust-item {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+  }
+
+  .trust-dot {
+    width: 10px;
+    height: 10px;
+    background: var(--green);
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 7px;
+  }
+
+  .trust-item strong { display: block; font-weight: 700; color: var(--brown); margin-bottom: 4px; }
+  .trust-item span { font-size: 0.92rem; color: var(--text-soft); }
+
+  .parents-quote {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--sand);
+    position: relative;
+  }
+
+  .quote-mark {
+    font-family: 'DM Serif Display', serif;
+    font-size: 6rem;
+    color: var(--green-light);
+    line-height: 0.6;
+    margin-bottom: 20px;
+    display: block;
+  }
+
+  .parents-quote p {
+    font-family: 'DM Serif Display', serif;
+    font-size: 1.5rem;
+    color: var(--brown);
+    line-height: 1.5;
+    margin-bottom: 24px;
+    font-style: italic;
+  }
+
+  .parents-quote footer {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--green);
+  }
+
+  /* ── FAQs ── */
+  #faq {
+    padding: 100px 0;
+    background: var(--cream-deep);
+  }
+
+  .faq-list {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .faq-item {
+    background: var(--white);
+    border-radius: var(--radius);
+    border: 1px solid var(--sand);
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+
+  .faq-question {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 28px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'Nunito', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--brown);
+    text-align: left;
+    gap: 20px;
+    transition: background 0.2s;
+  }
+
+  .faq-question:hover { background: var(--cream); }
+
+  .faq-icon {
+    width: 28px;
+    height: 28px;
+    background: var(--green-light);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #2e6e3a;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  .faq-item.open .faq-icon {
+    transform: rotate(45deg);
+    background: var(--green);
+    color: white;
+  }
+
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.3s;
+  }
+
+  .faq-answer-inner {
+    padding: 0 28px 24px;
+    font-size: 0.95rem;
+    color: var(--text-soft);
+    line-height: 1.75;
+    border-top: 1px solid var(--sand);
+    padding-top: 20px;
+    margin: 0 28px;
+  }
+
+  .faq-item.open .faq-answer { max-height: 400px; }
+
+  /* ── ABOUT ── */
+  #about {
+    padding: 100px 0;
+    background: var(--cream);
+  }
+
+  .about-inner {
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 80px;
+    align-items: start;
+  }
+
+  .about-visual {
+    position: sticky;
+    top: 100px;
+  }
+
+  .about-img-wrap {
+    background: linear-gradient(135deg, var(--green-light) 0%, var(--sand) 100%);
+    border-radius: var(--radius-lg);
+    aspect-ratio: 4/5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 5rem;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--sand);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-img-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 70%, rgba(107,191,120,0.3) 0%, transparent 60%),
+                radial-gradient(circle at 70% 30%, rgba(212,238,216,0.4) 0%, transparent 50%);
+  }
+
+  .about-img-emoji { font-size: 6rem; position: relative; z-index: 1; }
+
+  .about-values {
+    position: absolute;
+    bottom: 32px;
+    left: 24px;
+    right: 24px;
+    background: rgba(255,255,255,0.9);
+    border-radius: var(--radius);
+    padding: 20px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    z-index: 2;
+  }
+
+  .av-tag {
+    background: var(--green-light);
+    color: #2e6e3a;
+    padding: 6px 14px;
+    border-radius: var(--radius-pill);
+    font-size: 0.82rem;
+    font-weight: 700;
+  }
+
+  .about-content h2 { font-size: 2.4rem; margin-bottom: 20px; }
+  .about-content p { color: var(--text-soft); font-size: 1rem; line-height: 1.8; margin-bottom: 24px; }
+
+  .approach-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 24px 0;
+  }
+
+  .approach-item {
+    background: var(--cream-deep);
+    border-radius: var(--radius);
+    padding: 18px 20px;
+    border: 1px solid var(--sand);
+    font-size: 0.92rem;
+    color: var(--text-soft);
+    position: relative;
+    padding-left: 36px;
+  }
+
+  .approach-item::before {
+    content: '🌿';
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 0.9rem;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    padding: 100px 0;
+    background: var(--brown);
+  }
+
+  .contact-inner {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+
+  .contact-text h2 { color: white; font-size: 2.6rem; margin-bottom: 16px; }
+  .contact-text p { color: rgba(255,255,255,0.75); font-size: 1.05rem; margin-bottom: 32px; line-height: 1.8; }
+
+  .contact-points {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    margin-bottom: 40px;
+  }
+
+  .contact-point {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    color: rgba(255,255,255,0.85);
+    font-size: 0.95rem;
+  }
+
+  .contact-point-icon {
+    width: 40px;
+    height: 40px;
+    background: rgba(107,191,120,0.2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .contact-form {
+    background: var(--white);
+    border-radius: var(--radius-lg);
+    padding: 48px;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .contact-form h3 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+    color: var(--brown);
+  }
+
+  .form-sub {
+    color: var(--text-soft);
+    font-size: 0.92rem;
+    margin-bottom: 28px;
+  }
+
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  .form-group label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.88rem;
+    color: var(--brown);
+    margin-bottom: 8px;
+  }
+
+  .form-group input,
+  .form-group textarea {
+    width: 100%;
+    padding: 14px 18px;
+    border: 2px solid var(--sand);
+    border-radius: var(--radius);
+    font-family: 'Nunito', sans-serif;
+    font-size: 0.95rem;
+    color: var(--text);
+    background: var(--cream);
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .form-group input:focus,
+  .form-group textarea:focus {
+    outline: none;
+    border-color: var(--green);
+    background: var(--white);
+  }
+
+  .form-group textarea { height: 110px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+
+  .form-disclaimer {
+    font-size: 0.8rem;
+    color: var(--text-soft);
+    margin-top: 16px;
+    line-height: 1.6;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #1A0F0A;
+    color: rgba(255,255,255,0.6);
+    padding: 60px 0 40px;
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 60px;
+    margin-bottom: 48px;
+  }
+
+  .footer-brand .nav-logo { color: rgba(255,255,255,0.9); font-size: 1.2rem; }
+  .footer-brand p { font-size: 0.88rem; margin-top: 16px; line-height: 1.7; }
+
+  .footer-col h4 {
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 16px;
+  }
+
+  .footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.7);
+    font-size: 0.9rem;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--green); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.82rem;
+  }
+
+  .footer-disclaimer {
+    font-size: 0.8rem;
+    color: rgba(255,255,255,0.4);
+    max-width: 600px;
+    line-height: 1.6;
+    font-style: italic;
+  }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    background: linear-gradient(135deg, var(--green) 0%, #55a963 100%);
+    padding: 80px 0;
+    text-align: center;
+  }
+
+  .cta-banner h2 {
+    color: white;
+    font-size: 2.4rem;
+    margin-bottom: 16px;
+  }
+
+  .cta-banner p {
+    color: rgba(255,255,255,0.85);
+    font-size: 1.1rem;
+    margin-bottom: 36px;
+    max-width: 540px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .btn-white {
+    background: white;
+    color: #2e6e3a;
+    font-weight: 800;
+  }
+
+  .btn-white:hover {
+    background: var(--green-pale);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(0,0,0,0.2);
+  }
+
+  /* ── MOBILE MENU ── */
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    cursor: pointer;
+    background: none;
+    border: none;
+    padding: 8px;
+  }
+
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--brown);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ── ACCESSIBILITY ── */
+  :focus-visible {
+    outline: 3px solid var(--green);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 48px; }
+    .hero-visual { display: none; }
+    .intro-grid { grid-template-columns: 1fr; }
+    .audience-grid { grid-template-columns: repeat(2, 1fr); }
+    .pillars-grid { grid-template-columns: repeat(3, 1fr); }
+    .programs-grid { grid-template-columns: 1fr; }
+    .parents-inner { grid-template-columns: 1fr; }
+    .contact-inner { grid-template-columns: 1fr; }
+    .about-inner { grid-template-columns: 1fr; }
+    .about-visual { position: static; }
+    .footer-inner { grid-template-columns: 1fr 1fr; }
+    .steps-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .steps-grid::before { display: none; }
+  }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+    .audience-grid { grid-template-columns: 1fr 1fr; }
+    .pillars-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+    .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+    .approach-list { grid-template-columns: 1fr; }
+    .intro-stat-grid { grid-template-columns: 1fr 1fr; }
+  }
+
+  @media (max-width: 480px) {
+    .audience-grid { grid-template-columns: 1fr; }
+    .pillars-grid { grid-template-columns: 1fr; }
+    .steps-grid { grid-template-columns: 1fr; }
+    .hero-btns { flex-direction: column; }
+    .container { padding: 0 20px; }
+    .contact-form { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#home" class="nav-logo">
+    <span class="leaf">🌿</span>
+    Root to Rise Coaching
+  </a>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#programs">Programs</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#parents">For Parents</a></li>
+    <li><a href="#faq">FAQs</a></li>
+  </ul>
+  <a href="#contact" class="btn btn-primary">Book a Free Intro Call</a>
+  <button class="hamburger" aria-label="Open menu" onclick="document.querySelector('.nav-links').style.display = document.querySelector('.nav-links').style.display === 'flex' ? 'none' : 'flex'">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-text fade-up">
+        <div class="hero-badge">🌱 Gentle Coaching for Real Growth</div>
+        <h1 class="hero-title">Root to Rise Coaching</h1>
+        <p class="hero-sub">Helping teens and adults with special needs build healthy routines for life</p>
+        <p class="hero-body">Gentle, structured online coaching focused on movement, nutrition, routine, and wellness—designed to support confidence, independence, and everyday wellbeing.</p>
+        <div class="hero-btns">
+          <a href="#contact" class="btn btn-primary">📞 Book a Free Intro Call</a>
+          <a href="#programs" class="btn btn-outline">Explore Programs</a>
+        </div>
+      </div>
+      <div class="hero-visual fade-up">
+        <div class="floating-badge floating-badge-1">✨ No pressure, ever</div>
+        <div class="hero-card">
+          <p class="hero-card-title">Our Five Pillars</p>
+          <div class="pillar-list">
+            <div class="pillar-item">
+              <span class="pillar-emoji">🌱</span>
+              <div>
+                <div class="pillar-name">Movement</div>
+                <div class="pillar-desc">Adaptive, confidence-building fitness</div>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-emoji">🥗</span>
+              <div>
+                <div class="pillar-name">Nutrition</div>
+                <div class="pillar-desc">Realistic habits for sensory needs</div>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-emoji">🕒</span>
+              <div>
+                <div class="pillar-name">Routine</div>
+                <div class="pillar-desc">Structure that reduces stress</div>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-emoji">💛</span>
+              <div>
+                <div class="pillar-name">Wellness</div>
+                <div class="pillar-desc">Emotional regulation & self-care</div>
+              </div>
+            </div>
+            <div class="pillar-item">
+              <span class="pillar-emoji">🌿</span>
+              <div>
+                <div class="pillar-name">Growth</div>
+                <div class="pillar-desc">Self-esteem & personal capability</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-badge floating-badge-2">🤝 Strength-based approach</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VALUE PROP -->
+<section id="intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-text fade-up">
+        <div class="section-tag">Our Approach</div>
+        <h2>A calm, supportive approach to healthy living</h2>
+        <p>Building a healthy lifestyle can feel overwhelming—especially for individuals who need structure, clarity, and encouragement. Root to Rise Coaching offers step-by-step guidance that meets each person where they are.</p>
+        <p style="margin-top:16px;">This is not about perfection or pressure. It's about creating simple routines, celebrating small wins, and building habits that last.</p>
+        <div class="checklist">
+          <div class="check-item">
+            <div class="check-icon">✓</div>
+            <span class="check-text">Encourages healthy habits without pressure or shame</span>
+          </div>
+          <div class="check-item">
+            <div class="check-icon">✓</div>
+            <span class="check-text">Builds consistency through repetition and predictability</span>
+          </div>
+          <div class="check-item">
+            <div class="check-icon">✓</div>
+            <span class="check-text">Adapts to different learning styles and abilities</span>
+          </div>
+          <div class="check-item">
+            <div class="check-icon">✓</div>
+            <span class="check-text">Focuses on progress at a comfortable, individual pace</span>
+          </div>
+        </div>
+      </div>
+      <div class="intro-stat-grid fade-up">
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-label">Individualized</div>
+          <div class="stat-desc">Every program adapted to unique needs and preferences</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🔒</div>
+          <div class="stat-label">Safe & Trusted</div>
+          <div class="stat-desc">Non-clinical, strength-based, respectful coaching</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🌐</div>
+          <div class="stat-label">Online Access</div>
+          <div class="stat-desc">Engage from a familiar, comfortable environment</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">💬</div>
+          <div class="stat-label">Ongoing Support</div>
+          <div class="stat-desc">Regular check-ins adjusted as needs evolve</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO THIS IS FOR -->
+<section id="who">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">Who We Support</div>
+      <h2>Who this is for</h2>
+      <p>Programs are adapted to individual needs, abilities, and sensory preferences. You don't have to fit a mold to belong here.</p>
+    </div>
+    <div class="audience-grid">
+      <div class="audience-card fade-up">
+        <div class="aud-emoji">🧑‍🎓</div>
+        <div class="aud-title">Teens (13–18)</div>
+        <p class="aud-desc">Young people with developmental, learning, or cognitive differences who benefit from gentle structure and encouragement.</p>
+      </div>
+      <div class="audience-card fade-up">
+        <div class="aud-emoji">🚀</div>
+        <div class="aud-title">Young Adults</div>
+        <p class="aud-desc">Building independence and daily structure, developing life skills and the confidence to take ownership of their routines.</p>
+      </div>
+      <div class="audience-card fade-up">
+        <div class="aud-emoji">🧘</div>
+        <div class="aud-title">Adults</div>
+        <p class="aud-desc">Adults who benefit from clear routines, accountability, and support to create healthy habits that improve daily life.</p>
+      </div>
+      <div class="audience-card fade-up">
+        <div class="aud-emoji">💖</div>
+        <div class="aud-title">Parents & Caregivers</div>
+        <p class="aud-desc">Seeking safe, respectful coaching support for a loved one—partnering in their growth with clear communication and trust.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">The Process</div>
+      <h2>A clear, supportive process</h2>
+      <p>Designed to feel safe and manageable—so participants and families know exactly what to expect every step of the way.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card fade-up">
+        <div class="step-num">1</div>
+        <h3 class="step-title">Free Intro Call</h3>
+        <p class="step-desc">A relaxed, no-obligation conversation to get to know each other, understand needs, answer questions, and ensure the right fit. No pressure or commitment required.</p>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">2</div>
+        <h3 class="step-title">Personalized Intake</h3>
+        <p class="step-desc">A simple intake form helps gather important information. Using this, a personalized coaching plan is created—focused on realistic goals and gradual progress.</p>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">3</div>
+        <h3 class="step-title">Coaching Sessions</h3>
+        <p class="step-desc">Online sessions in a calm, structured environment. Sessions follow a clear, repeatable format to support comfort, consistency, and confidence.</p>
+      </div>
+      <div class="step-card fade-up">
+        <div class="step-num">4</div>
+        <h3 class="step-title">Ongoing Support</h3>
+        <p class="step-desc">Progress is never rushed. Coaching evolves as needs change—with regular check-ins, adjustments, and celebration of every step forward.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROGRAMS -->
+<section id="programs">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">Programs</div>
+      <h2>Supportive coaching designed to grow healthy habits</h2>
+      <p>Non-clinical, strength-based, and adapted to individual abilities, preferences, and sensory needs—step by step.</p>
+    </div>
+
+    <div class="programs-grid">
+      <div class="program-card featured fade-up">
+        <div class="program-label">🌟 Most Popular</div>
+        <h3>1:1 Online Coaching</h3>
+        <div class="program-sub">Personalized support for meaningful, lasting change</div>
+        <p>One-to-one coaching provides individualized guidance in a calm, focused environment. Ideal for participants who benefit from personal attention, flexibility, and tailored routines.</p>
+        <ul class="include-list">
+          <li>Weekly or bi-weekly live online sessions (30–60 minutes)</li>
+          <li>Personalized fitness, nutrition, and routine planning</li>
+          <li>Adaptive movement options (chair-based, low-impact, or functional)</li>
+          <li>Simple habit-building tools and visual supports</li>
+          <li>Ongoing encouragement and accountability</li>
+          <li>Optional caregiver or parent check-ins</li>
+        </ul>
+        <a href="#contact" class="btn btn-primary">Book a Free Intro Call</a>
+      </div>
+
+      <div class="program-card fade-up">
+        <div class="program-label">👥 Group Format</div>
+        <h3>Small Group Coaching</h3>
+        <div class="program-sub">Community, routine, and shared growth</div>
+        <p>Small group coaching (3–6 participants) focuses on shared routines, gentle movement, and supportive connection—while still honoring individual differences.</p>
+        <ul class="include-list">
+          <li>Weekly live group sessions</li>
+          <li>Guided adaptive workouts and wellness practices</li>
+          <li>Simple, repeatable routines</li>
+          <li>Encouragement through shared progress</li>
+          <li>Clear session structure and predictable flow</li>
+          <li>Building confidence in a gentle social setting</li>
+        </ul>
+        <a href="#contact" class="btn btn-outline">Book a Free Intro Call</a>
+      </div>
+    </div>
+
+    <div class="section-header fade-up" style="margin-top:0; margin-bottom:40px;">
+      <h2>Why Coaching Matters</h2>
+      <p>Personalized guidance makes all the difference for individuals who thrive with structure and support.</p>
+    </div>
+
+    <div class="audience-grid" style="grid-template-columns: repeat(3, 1fr);">
+      <div class="audience-card fade-up">
+        <div class="aud-emoji">🎯</div>
+        <div class="aud-title">Personalized Guidance</div>
+        <p class="aud-desc">Adapted strategies that match the individual's pace, abilities, and sensory needs—reducing frustration and overwhelm from generic programs.</p>
+      </div>
+      <div class="audience-card fade-up">
+        <div class="aud-emoji">📅</div>
+        <div class="aud-title">Consistency & Routine</div>
+        <p class="aud-desc">Coaches help establish daily routines and reinforce habits over time in a supportive, non-pressuring way—because consistency is key to long-term wellness.</p>
+      </div>
+      <div class="audience-card fade-up">
+        <div class="aud-emoji">🛡️</div>
+        <div class="aud-title">Safety & Adaptation</div>
+        <p class="aud-desc">Exercises and nutrition guidance modified for mobility, sensory sensitivities, and medical considerations—reducing risk and ensuring healthy progress.</p>
+      </div>
+      <div class="audience-card fade-up">
+        <div class="aud-emoji">💪</div>
+        <div class="aud-title">Emotional Support</div>
+        <p class="aud-desc">Encouragement rather than perfection. Celebrating small wins to build self-esteem and helping manage stress, sensory overload, and emotional regulation.</p>
+      </div>
+      <div class="audience-card fade-up">
+        <div class="aud-emoji">🌟</div>
+        <div class="aud-title">Building Independence</div>
+        <p class="aud-desc">Teaching participants to structure their day, make healthy choices independently, and develop confidence to take ownership of their own routines.</p>
+      </div>
+      <div class="audience-card fade-up">
+        <div class="aud-emoji">🤝</div>
+        <div class="aud-title">Support for Families</div>
+        <p class="aud-desc">Coaches act as partners—providing guidance, reassurance, and progress updates—while keeping focus on the participant's growth and independence.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 PILLARS -->
+<section id="pillars">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">Focus Areas</div>
+      <h2>Five pillars for whole-person wellbeing</h2>
+      <p>All programs are built around these core areas—working together to support both physical and emotional wellbeing.</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-big fade-up">
+        <div class="pb-icon">🌱</div>
+        <div class="pb-name">Movement</div>
+        <div class="pb-desc">Accessible, confidence-building physical activity designed to feel safe and achievable.</div>
+      </div>
+      <div class="pillar-big fade-up">
+        <div class="pb-icon">🥗</div>
+        <div class="pb-name">Nutrition</div>
+        <div class="pb-desc">Simple, realistic habits that respect sensory preferences and individual needs.</div>
+      </div>
+      <div class="pillar-big fade-up">
+        <div class="pb-icon">🕒</div>
+        <div class="pb-name">Routine</div>
+        <div class="pb-desc">Daily structure that reduces stress, builds consistency, and supports independence.</div>
+      </div>
+      <div class="pillar-big fade-up">
+        <div class="pb-icon">💛</div>
+        <div class="pb-name">Wellness</div>
+        <div class="pb-desc">Emotional regulation tools, self-care practices, and stress-management strategies.</div>
+      </div>
+      <div class="pillar-big fade-up">
+        <div class="pb-icon">🌿</div>
+        <div class="pb-name">Growth</div>
+        <div class="pb-desc">Building self-esteem, confidence, and a lasting sense of personal capability.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-inner">
+      <div class="about-visual fade-up">
+        <div class="about-img-wrap">
+          <div class="about-img-bg"></div>
+          <div class="about-img-emoji">🌿</div>
+          <div class="about-values">
+            <span class="av-tag">Supportive</span>
+            <span class="av-tag">Structured</span>
+            <span class="av-tag">Encouraging</span>
+            <span class="av-tag">Individualized</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-content fade-up">
+        <div class="section-tag">About</div>
+        <h2>A gentle, structured approach—rooted in respect and care</h2>
+        <p>I believe that everyone deserves the opportunity to feel strong, capable, and supported in their daily life. Root to Rise Coaching was created to offer calm, consistent, and compassionate guidance for teens and adults with special needs—without pressure, judgment, or unrealistic expectations.</p>
+        <p>I've seen how overwhelming "healthy living" can feel—especially for individuals who benefit from routine, predictability, and clear support. Too often, fitness and nutrition spaces move too fast, expect too much, or fail to adapt to different needs. I started Root to Rise Coaching to create something different.</p>
+        <div class="approach-list">
+          <div class="approach-item">Progress is gentle and achievable</div>
+          <div class="approach-item">Effort is always celebrated</div>
+          <div class="approach-item">Routines are clear and supportive</div>
+          <div class="approach-item">Growth at a comfortable pace</div>
+        </div>
+        <p>My goal is not to push people to change who they are, but to help them build habits that make everyday life feel more manageable and empowering. Each program is adapted to the person in front of me—their abilities, preferences, sensory needs, and goals.</p>
+        <p>There is no rushing. There is no perfection. There is steady progress.</p>
+        <div style="margin-top:32px;">
+          <a href="#contact" class="btn btn-primary">Let's take the first step together</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOR PARENTS -->
+<section id="parents">
+  <div class="container">
+    <div class="parents-inner">
+      <div class="parents-text fade-up">
+        <div class="section-tag">For Parents & Caregivers</div>
+        <h2>A safe, respectful partnership—built on trust</h2>
+        <p>This work is collaborative. You are not handing your loved one off—you are partnering in their growth. Your involvement is welcomed and respected, with clear boundaries and ethical practices at every step.</p>
+        <div class="trust-items">
+          <div class="trust-item">
+            <div class="trust-dot"></div>
+            <div>
+              <strong>Clear Communication</strong>
+              <span>Honest conversations about process, progress, and challenges—always transparent.</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-dot"></div>
+            <div>
+              <strong>Safety & Confidentiality</strong>
+              <span>Coaching within a non-clinical scope with clear consent and confidentiality.</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-dot"></div>
+            <div>
+              <strong>Respect for Autonomy</strong>
+              <span>Coaching prioritizes the individual's voice, dignity, and sense of ownership.</span>
+            </div>
+          </div>
+          <div class="trust-item">
+            <div class="trust-dot"></div>
+            <div>
+              <strong>Optional Involvement</strong>
+              <span>Join calls, support routines at home, or receive updates—on your terms.</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:36px;">
+          <a href="#contact" class="btn btn-primary">Let's Talk</a>
+        </div>
+      </div>
+      <div class="parents-quote fade-up">
+        <span class="quote-mark">"</span>
+        <p>You're not handing your loved one off—you're partnering in their growth.</p>
+        <footer>— Root to Rise Coaching promise to every family</footer>
+        <div style="margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--sand);">
+          <p style="font-family: 'Nunito', sans-serif; font-size: 0.92rem; color: var(--text-soft); font-style: normal; line-height: 1.75;">Coaching does not include diagnosis, therapy, or medical treatment, and is designed to complement—not replace—professional care when needed. Small, steady steps create meaningful, lasting change.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQs -->
+<section id="faq">
+  <div class="container">
+    <div class="section-header fade-up">
+      <div class="section-tag">FAQs</div>
+      <h2>Clear answers to help you feel confident and informed</h2>
+      <p>Choosing coaching for yourself or a loved one is an important decision. If you don't see your question here, you're always welcome to reach out.</p>
+    </div>
+
+    <div class="faq-list">
+      <div class="faq-item fade-up">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is this therapy or medical treatment?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">No. Root to Rise Coaching provides educational and lifestyle coaching only. Coaching focuses on habit-building, routines, movement, nutrition education, and wellness support. It does not include diagnosis, therapy, or medical treatment and does not replace professional healthcare services.</div>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Who is this coaching for?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Coaching is designed for teens with developmental, learning, or cognitive differences; young adults building independence and daily routines; adults who benefit from structure and support; and parents or caregivers seeking respectful, non-clinical guidance. Programs are adapted to individual needs, abilities, and sensory preferences.</div>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What ages do you work with?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Root to Rise Coaching typically works with teens (13+) and adults. Parent or caregiver consent and involvement is required for minors.</div>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What does a typical coaching session look like?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Sessions are calm, structured, and predictable. Each session may include gentle adaptive movement, simple nutrition habit guidance, routine planning and review, wellness or emotional regulation practices, and encouragement and reflection. Sessions follow a repeatable format to help participants feel comfortable and confident.</div>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Is coaching done online or in person?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">All coaching sessions are held online. This allows participants to engage from a familiar, comfortable environment and supports consistency and accessibility. However, workshops, clubs, and events will be done in person.</div>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How involved do parents or caregivers need to be?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Involvement varies based on age and individual needs. Parents and caregivers may join the intro call, support routines at home, or receive optional updates or check-ins. Whenever appropriate, coaching prioritizes the individual's autonomy and sense of ownership.</div>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          Do you provide meal plans or diets?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">No. Coaching focuses on simple nutrition habits and education, not meal plans or restrictive diets. Guidance respects sensory preferences, routines, and individual needs.</div>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          How long does it take to see progress?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">Progress looks different for everyone. Coaching emphasizes small, steady steps, consistency, and confidence-building rather than quick results. Growth is measured by comfort, engagement, and habit formation—not speed.</div>
+        </div>
+      </div>
+
+      <div class="faq-item fade-up">
+        <button class="faq-question" onclick="toggleFaq(this)">
+          What if we're not sure this is the right fit?
+          <span class="faq-icon">+</span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">That's exactly why the free intro call exists. This call allows you to ask questions, share concerns, and decide whether coaching feels like the right next step—without pressure or obligation.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<div class="cta-banner">
+  <div class="container">
+    <h2>A gentle path from where you are to where you want to be</h2>
+    <p>Root to Rise Coaching is about steady progress, not quick fixes. With patience, structure, and encouragement, healthy habits can grow—one step at a time.</p>
+    <a href="#contact" class="btn btn-white">📞 Book a Free Intro Call</a>
+  </div>
+</div>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-inner">
+      <div class="contact-text fade-up">
+        <div class="section-tag" style="background:rgba(107,191,120,0.2); color:var(--green);">Ready to Begin?</div>
+        <h2>Ready to take the first step?</h2>
+        <p>Booking a free intro call is a relaxed, no-obligation way to see if we are a good fit. We'll talk through needs, goals, and preferences to ensure the right level of support.</p>
+        <div class="contact-points">
+          <div class="contact-point">
+            <div class="contact-point-icon">📞</div>
+            <span>Free intro call — relaxed, no pressure, no commitment</span>
+          </div>
+          <div class="contact-point">
+            <div class="contact-point-icon">💬</div>
+            <span>We'll answer all your questions openly and clearly</span>
+          </div>
+          <div class="contact-point">
+            <div class="contact-point-icon">🌿</div>
+            <span>Personalized plan created based on your unique needs</span>
+          </div>
+          <div class="contact-point">
+            <div class="contact-point-icon">🤝</div>
+            <span>Parents and caregivers welcome to join the call</span>
+          </div>
+        </div>
+        <p style="color:rgba(255,255,255,0.45); font-size:0.85rem; font-style:italic;">Root to Rise Coaching provides educational and lifestyle coaching only and does not replace medical, nutritional, or mental health care.</p>
+      </div>
+
+      <div class="contact-form fade-up">
+        <h3>Get in Touch</h3>
+        <p class="form-sub">Send us a message or book your free intro call below.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fname">First Name</label>
+            <input type="text" id="fname" placeholder="Your first name">
+          </div>
+          <div class="form-group">
+            <label for="lname">Last Name</label>
+            <input type="text" id="lname" placeholder="Your last name">
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address</label>
+          <input type="email" id="email" placeholder="your@email.com">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" placeholder="Tell us a little about who you're reaching out for and any questions you have..."></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%; justify-content:center;" onclick="handleSubmit(this)">
+          Send Message & Book a Call
+        </button>
+        <p class="form-disclaimer">By submitting this form, you consent to being contacted about Root to Rise Coaching services. Your information is kept confidential and never shared.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#home" class="nav-logo">
+          <span class="leaf">🌿</span>
+          Root to Rise Coaching
+        </a>
+        <p>Helping teens and adults with special needs build healthy routines for life. Gentle, structured, compassionate coaching—online.</p>
+        <p style="margin-top:16px; font-size:0.8rem; font-style:italic; color:rgba(255,255,255,0.35);">Root to Rise Coaching provides educational and lifestyle coaching only and does not replace medical, nutritional, or mental health care.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#programs">Programs</a></li>
+          <li><a href="#how">How It Works</a></li>
+          <li><a href="#parents">For Parents</a></li>
+          <li><a href="#faq">FAQs</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Programs</h4>
+        <ul class="footer-links">
+          <li><a href="#programs">1:1 Online Coaching</a></li>
+          <li><a href="#programs">Small Group Coaching</a></li>
+          <li><a href="#contact">Book a Free Intro Call</a></li>
+        </ul>
+        <h4 style="margin-top:28px;">Focus Areas</h4>
+        <ul class="footer-links">
+          <li><a href="#pillars">Movement</a></li>
+          <li><a href="#pillars">Nutrition</a></li>
+          <li><a href="#pillars">Routine & Wellness</a></li>
+          <li><a href="#pillars">Growth</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2025 Root to Rise Coaching. All rights reserved.</div>
+      <div class="footer-disclaimer">Educational and lifestyle coaching only. Not a substitute for medical, nutritional, or mental health care.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // FAQ Toggle
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(el => el.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Form Submit
+  function handleSubmit(btn) {
+    btn.textContent = '✓ Message Sent! We\'ll be in touch soon.';
+    btn.style.background = '#2e6e3a';
+    btn.disabled = true;
+  }
+
+  // Scroll animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (Array.from(entry.target.parentElement.children).indexOf(entry.target)));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Smooth scroll for nav links
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+</script>
+</body>
+</html>
